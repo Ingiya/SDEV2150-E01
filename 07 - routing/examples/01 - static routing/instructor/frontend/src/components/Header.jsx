@@ -16,8 +16,8 @@ export default function Header({ tagline }) {
       */}
       <nav className="flex gap-2">
 
-        <NavLink to="/">Home</NavLink>
-        <NavLink to="/admin">Admin</NavLink>
+        <NavLink to="/" className="btn btn-sm cursor-pointer btn-ghost text-xs">Home</NavLink>
+        <NavLink to="/admin" className="btn btn-sm cursor-pointer btn-ghost text-xs">Admin</NavLink>
 
       </nav>
 
