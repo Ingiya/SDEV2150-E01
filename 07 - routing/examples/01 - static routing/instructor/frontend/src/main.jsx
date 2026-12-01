@@ -20,12 +20,17 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <Routes>
 
-        <Route path="/" element={<App />} />   {/* each route pairs a URL path with the component meant to show at that path */}
-        <Route path="/admin" element={<Admin />} />
-        {/* notice how if I go to /admin, the inline page shows WITHOUT being nested inside the layout.
-            according to the code above, that's exactly what React & react-router have been told to do!
-            just two pages, nothing nested inside each other.
-        */}
+        <Route path="/" element={<App />}>   {/* each route pairs a URL path with the component meant to show at that path */}
+          {/* When we're nesting routes, mind your leading slashes!
+          
+              If I nested "/admin" inside here, that means an absolute route from the URL root
+              If I don't have a leading slash ("admin"), that nests the URL path behind whatever our current one is (atm, "/")
+          */}
+          <Route path="admin" element={<Admin />} />
+          {/* This Route is now nested inside the route to <App />, and App is configured to render an Outlet, i.e.
+          whatever route is nested inside it, which is why we now see Admin Page contents show up inside the layout as opposed to just the naked text */}
+        </Route>
+
 
 
       </Routes>
