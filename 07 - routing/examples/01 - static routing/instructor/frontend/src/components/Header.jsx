@@ -13,12 +13,29 @@ export default function Header({ tagline }) {
     
       {/* <nav> is a built-in HTML element signifying something meant to provide navigation links;
           we don't *need* to use it, but it's good for accessibility, and breadcrumbs
+      
+          isActive is a built-in prop in NavLink that can tell whether the current route is where that NavLink routes to
       */}
       <nav className="flex gap-2">
 
-        <NavLink to="/" className="btn btn-sm cursor-pointer btn-ghost text-xs">Home</NavLink>
-        <NavLink to="/admin" className="btn btn-sm cursor-pointer btn-ghost text-xs">Admin</NavLink>
-
+        <NavLink
+          to="/"
+          className={({ isActive }) =>
+            `btn btn-sm cursor-pointer btn-ghost text-xs ${isActive ? 'text-sky-700' : 'hover:text-sky-700'}`
+          }
+        >
+          Home
+        </NavLink>
+        
+        
+        <NavLink
+          to="/admin"
+          className={({ isActive }) =>
+            `btn btn-sm cursor-pointer btn-ghost text-xs ${isActive ? 'text-sky-700' : 'hover:text-sky-700'}`
+          }
+        >
+          Admin
+        </NavLink>
       </nav>
 
     </div>
