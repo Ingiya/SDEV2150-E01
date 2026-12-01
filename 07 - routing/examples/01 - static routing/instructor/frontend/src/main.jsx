@@ -26,6 +26,7 @@ createRoot(document.getElementById('root')).render(
               If I nested "/admin" inside here, that means an absolute route from the URL root
               If I don't have a leading slash ("admin"), that nests the URL path behind whatever our current one is (atm, "/")
           */}
+          <Route index element={<ResourceDirectory />} />
           <Route path="admin" element={<Admin />} />
           {/* This Route is now nested inside the route to <App />, and App is configured to render an Outlet, i.e.
           whatever route is nested inside it, which is why we now see Admin Page contents show up inside the layout as opposed to just the naked text */}
