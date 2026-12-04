@@ -4,6 +4,18 @@ import { useResources } from '../hooks/useResources';
 
 import Card from '../components/ui/Card';
 
+
+INITIAL_FORM_DATA = {
+    title: 'Study Group',
+    category: 'Wellness',
+    summary: 'Some summary of the resource.',
+    location: 'NAIT Campus',
+    hours: 'Mon-Fri 08:00-13:00',
+    contact: 'study@nait.ca',
+    virtual: false,
+    openNow: false,
+  }
+
 export default function AdminPage() {
   const { resources, isLoading, error, refetch } = useResources();
   const [formData, setFormData] = useState({
@@ -16,6 +28,8 @@ export default function AdminPage() {
     virtual: false,
     openNow: false,
   });
+
+  function handleCreateResource() {}
 
   return (
     <>
@@ -34,6 +48,55 @@ export default function AdminPage() {
           <button className="btn btn-sm" onClick={refetch}>Try again</button>
         </div>
       )}
+
+      <section className="md:col-span-3 lg:col-span-3">
+        <Card title="Resource Form">
+          <div className="card-body">
+            <form onSubmit={handleCreateResource} id="frm-add-resource" className="space-y-4">
+              <div className="space-y-1">
+                <label htmlFor="q" className="block text-sm font-medium text-gray-700">
+                  Search
+                </label>
+                <input
+                  id="q"
+                  type="text"
+                  className="w-full rounded border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200"
+                  value={formData.title}
+                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                  placeholder="Resource title"
+                />
+              </div>
+
+              <hr className="border-gray-200" />
+
+              <div className="flex gap-2">
+                <button
+                  type="reset"
+                  className="rounded border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50"
+                  onClick={() => setFormData({
+                    title: '',
+                    category: '',
+                    summary: '',
+                    location: '',
+                    hours: '',
+                    contact: '',
+                    virtual: false,
+                    openNow: false,
+                  })}
+                >
+                  Reset
+                </button>
+                <button
+                  type="submit"
+                  className="rounded bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700"
+                >
+                  Add Resource
+                </button>
+              </div>
+            </form>
+          </div>
+        </Card>
+      </section>
 
       <section className="md:col-span-3 lg:col-span-3">
         <Card title="Current Resources">
