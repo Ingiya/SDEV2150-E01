@@ -1,9 +1,21 @@
+import { useState } from 'react';
+
 import { useResources } from '../hooks/useResources';
 
 import Card from '../components/ui/Card';
 
 export default function AdminPage() {
   const { resources, isLoading, error, refetch } = useResources();
+  const [formData, setFormData] = useState({
+    title: 'Study Group',
+    category: 'Wellness',
+    summary: 'Some summary of the resource.',
+    location: 'NAIT Campus',
+    hours: 'Mon-Fri 08:00-13:00',
+    contact: 'study@nait.ca',
+    virtual: false,
+    openNow: false,
+  });
 
   return (
     <>
