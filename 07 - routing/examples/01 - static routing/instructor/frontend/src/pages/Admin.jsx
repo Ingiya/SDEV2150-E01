@@ -5,17 +5,6 @@ import { useResources } from '../hooks/useResources';
 import Card from '../components/ui/Card';
 
 
-INITIAL_FORM_DATA = {
-    title: 'Study Group',
-    category: 'Wellness',
-    summary: 'Some summary of the resource.',
-    location: 'NAIT Campus',
-    hours: 'Mon-Fri 08:00-13:00',
-    contact: 'study@nait.ca',
-    virtual: false,
-    openNow: false,
-  }
-
 export default function AdminPage() {
   const { resources, isLoading, error, refetch } = useResources();
   const [formData, setFormData] = useState({
@@ -29,7 +18,25 @@ export default function AdminPage() {
     openNow: false,
   });
 
-  function handleCreateResource() {}
+
+  async function handleCreateResource(e) {
+    e.preventDefault();
+
+    const res = await fetch('http://localhost:3000/resources', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData),
+    });
+
+    if (!res.ok) {
+      throw new Error('Could not create resource');
+    }
+
+    refetch();
+  }
+
 
   return (
     <>
